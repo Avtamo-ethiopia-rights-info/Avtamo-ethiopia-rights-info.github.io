@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>זכויות עולים מאתיופיה | ከኢትዮጵያ ለመጡ አዲስ ገቢዎች መብቶች</title>
+<meta name="claude:search" content="Bilingual Hebrew and Amharic website about the rights of new immigrants from Ethiopia in Israel, based on an official information booklet. Includes an intro video, searchable chapters, a rights calculator by personal and socioeconomic situation, and the booklet for download. Blue and orange design with a language switch.">
+<meta name="description" content="מידע וזכויות לעולים מאתיופיה בעברית ובאמהרית, על בסיס החוברת של משרד העלייה והקליטה, כולל מחשבון זכויות.">
+<meta name="theme-color" content="#0a2f5c">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">דילוג לתוכן</a>
+
+<!-- ============ INTRO VIDEO OVERLAY ============ -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle" hidden>
+  <div class="intro__box">
+    <h2 id="introTitle" class="sr-only" data-i18n="videoTitle">סרטון פתיחה</h2>
+    <video id="introVideo" src="assets/video/welcome-am.mp4" poster="assets/video/welcome-poster.jpg" playsinline muted preload="auto"></video>
+    <div class="intro__bar">
+      <button class="btn btn--ghost" id="introSound" type="button"><span class="ico" data-icon="volume-x"></span><span data-i18n="soundOn">הפעלת קול</span></button>
+      <div class="intro__progress"><span id="introProg"></span></div>
+      <button class="btn btn--accent" id="introSkip" type="button"><span data-i18n="enterSite">כניסה לאתר</span><span class="ico flip" data-icon="chevron-left"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="top" id="top">
+  <div class="top__inner wrap">
+    <a href="#home" class="brand" aria-label="home">
+      <img src="assets/img/logo-moia.png" alt="משרד העלייה והקליטה" class="brand__moia">
+      <span class="brand__sep" aria-hidden="true"></span>
+      <img src="assets/img/logo-jafi.png" alt="הסוכנות היהודית לארץ ישראל" class="brand__jafi" id="jafiLogo">
+    </a>
+    <nav class="nav" id="nav" aria-label="main">
+      <div class="nav__item" id="topicsItem">
+        <a href="#topics" id="topicsLink" class="nav__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="mega"><span data-i18n="navTopics">נושאים</span><span class="ico nav__chev" data-icon="chevron-down"></span></a>
+        <div class="mega" id="mega"></div>
+      </div>
+      <a href="#calc" data-i18n="navCalc">מחשבון זכויות</a>
+      <a href="#download" data-i18n="navDownload">הורדת החוברת</a>
+      <a href="#contact" data-i18n="navContact">יצירת קשר</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / ቋንቋ">
+      <span class="lang__pill" aria-hidden="true"></span>
+      <button type="button" data-lang="he" lang="he" aria-pressed="true">עברית</button>
+      <button type="button" data-lang="am" lang="am" aria-pressed="false">አማርኛ</button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero__bg" aria-hidden="true"><div class="hero__stripes"></div></div>
+  <div class="wrap hero__inner">
+    <div class="hero__text">
+      <p class="eyebrow" data-i18n="eyebrow">מדריך מידע וזכויות ליוצאי אתיופיה</p>
+      <h1 data-i18n="heroTitle">ברוכים הבאים הביתה!</h1>
+      <p class="lead" data-i18n="heroText">כל המידע על הזכויות שלכם כעולים מאתיופיה – במקום אחד, בעברית ובאמהרית.</p>
+      <div class="hero__cta">
+        <a class="btn btn--accent btn--lg" href="#calc"><span class="ico" data-icon="calculator"></span><span data-i18n="ctaCalc">בדקו את הזכויות שלי</span></a>
+        <a class="btn btn--light btn--lg" href="https://www.gov.il/BlobFolder/reports/athiopian-jews-rights-guide-publication/he/Ethiopian-jews-rights-AM-HE.pdf" target="_blank" rel="noopener"><span class="ico" data-icon="download"></span><span data-i18n="ctaDownload">הורדת החוברת (PDF)</span></a>
+        <button class="btn btn--ghost btn--lg" type="button" id="replayVideo"><span class="ico" data-icon="play"></span><span data-i18n="ctaVideo">צפו בסרטון</span></button>
+      </div>
+    </div>
+    <figure class="hero__photo">
+      <img src="assets/img/hero.jpg" alt="" data-i18n-alt="heroAlt">
+      <figcaption data-i18n="photoCredit">צילום: באדיבות לע"מ, אלעד זגמן, 2022</figcaption>
+    </figure>
+  </div>
+  <div class="wrap stats" id="stats">
+    <div class="stat"><b data-count="15">15</b><span data-i18n="stat1">שנות זכאות לסיוע מיום העלייה</span></div>
+    <div class="stat"><b data-count="12">12</b><span data-i18n="stat2">חודשי "סל קליטה"</span></div>
+    <div class="stat"><b data-count="10">10</b><span data-i18n="stat3">חודשי אולפן במרכז הקליטה</span></div>
+    <div class="stat"><b dir="ltr">*2994</b><span data-i18n="stat4">מרכז מידע טלפוני ארצי</span></div>
+  </div>
+</section>
+
+<!-- ============ TOPICS ============ -->
+<section class="section" id="topics">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 data-i18n="topicsTitle">כל הנושאים בחוברת</h2>
+      <p data-i18n="topicsText">בחרו נושא כדי לקרוא את המידע המלא, או חפשו מילה בכל החוברת.</p>
+    </div>
+    <div class="tools">
+      <label class="search">
+        <span class="ico" data-icon="search"></span>
+        <input type="search" id="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="חיפוש בכל החוברת…">
+      </label>
+      <div class="filters" id="filters" role="tablist"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="results" id="searchResults" hidden></div>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section class="section section--calc" id="calc">
+  <div class="wrap">
+    <div class="section__head section__head--light">
+      <h2><span class="ico" data-icon="calculator"></span> <span data-i18n="calcTitle">מחשבון זכויות</span></h2>
+      <p data-i18n="calcText">ענו על כמה שאלות קצרות ותקבלו רשימה של הזכויות שאתם עשויים להיות זכאים להן.</p>
+    </div>
+    <div class="calc">
+      <form class="calc__form" id="calcForm" novalidate>
+        <ol class="steps" id="steps"></ol>
+        <div class="calc__panes" id="calcPanes"></div>
+        <div class="calc__nav">
+          <button type="button" class="btn btn--ghost-dark" id="prevStep"><span class="ico flip-r" data-icon="chevron-right"></span><span data-i18n="back">הקודם</span></button>
+          <button type="button" class="btn btn--primary" id="nextStep"><span data-i18n="next">הבא</span><span class="ico flip" data-icon="chevron-left"></span></button>
+          <button type="submit" class="btn btn--accent" id="calcSubmit"><span class="ico" data-icon="sparkles"></span><span data-i18n="calcGo">הצג את הזכויות שלי</span></button>
+        </div>
+      </form>
+      <div class="calc__out" id="calcOut" aria-live="polite">
+        <div class="calc__empty">
+          <span class="ico ico--xl" data-icon="list-checks"></span>
+          <p data-i18n="calcEmpty">התוצאות יופיעו כאן לאחר מילוי הפרטים.</p>
+        </div>
+      </div>
+    </div>
+    <p class="disclaimer"><span class="ico" data-icon="info"></span><span data-i18n="calcDisclaimer">המחשבון הוא כלי עזר להתמצאות בלבד ואינו מקנה זכאות.</span></p>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="section" id="download">
+  <div class="wrap download">
+    <img src="assets/img/booklet-cover.png" alt="" class="download__cover" data-i18n-alt="coverAlt">
+    <div>
+      <h2 data-i18n="dlTitle">החוברת המלאה להורדה</h2>
+      <p class="lead-dark" data-i18n="dlText">מדריך מידע וזכויות ליוצאי אתיופיה – מהדורה ראשונה, 2023.</p>
+      <ul class="facts">
+        <li><span class="ico" data-icon="book-open"></span><span data-i18n="dlPages">92 עמודים</span></li>
+        <li><span class="ico" data-icon="languages"></span><span data-i18n="dlLangs">עברית ואמהרית</span></li>
+        <li><span class="ico" data-icon="download"></span><span dir="ltr">PDF · 2.7 MB</span></li>
+      </ul>
+      <a class="btn btn--accent btn--lg" href="https://www.gov.il/BlobFolder/reports/athiopian-jews-rights-guide-publication/he/Ethiopian-jews-rights-AM-HE.pdf" target="_blank" rel="noopener"><span class="ico" data-icon="download"></span><span data-i18n="dlBtn">הורדת החוברת</span></a>
+      <p class="dl-source"><span class="ico" data-icon="globe"></span><span data-i18n="dlSource">החוברת הרשמית באתר gov.il של משרד העלייה והקליטה</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section section--soft" id="contact">
+  <div class="wrap">
+    <div class="section__head"><h2 data-i18n="contactTitle">יצירת קשר</h2></div>
+    <div class="cards">
+      <article class="card">
+        <img src="assets/img/logo-moia.png" alt="" class="card__logo">
+        <h3 data-i18n="moiaName">משרד העלייה והקליטה</h3>
+        <ul class="clist">
+          <li><span class="ico" data-icon="phone"></span><a href="tel:*2994" dir="ltr">*2994</a> · <a href="tel:+97239733333" dir="ltr">03-9733333</a></li>
+          <li><span class="ico" data-icon="globe"></span><a href="https://www.klita.gov.il" target="_blank" rel="noopener" dir="ltr">www.klita.gov.il</a></li>
+          <li><span class="ico" data-icon="languages"></span><a href="https://govextra.gov.il/moia/moia_amharit/home/" target="_blank" rel="noopener" data-i18n="moiaAm">אתר המשרד באמהרית</a></li>
+          <li><span class="ico" data-icon="mail"></span><a href="mailto:info@moia.gov.il" dir="ltr">info@moia.gov.il</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <img src="assets/img/logo-jafi.png" alt="" class="card__logo card__logo--jafi">
+        <h3 data-i18n="jafiName">הסוכנות היהודית לארץ ישראל</h3>
+        <p data-i18n="jafiText">מרכזי הקליטה ליוצאי אתיופיה מנוהלים ומופעלים על ידי היחידה לעלייה ולקליטה של הסוכנות היהודית.</p>
+        <ul class="clist">
+          <li><span class="ico" data-icon="map-pin"></span><span data-i18n="jafiAddr">רח' המלך ג'ורג' 48, ירושלים</span></li>
+          <li><span class="ico" data-icon="phone"></span><a href="tel:+97226202222" dir="ltr">02-6202222</a></li>
+        </ul>
+      </article>
+      <article class="card card--accent">
+        <span class="ico ico--xl" data-icon="triangle-alert"></span>
+        <h3 data-i18n="noteTitle">שימו לב!</h3>
+        <p data-i18n="noteText">המידע הוא כלי עזר לצורך התמצאות בלבד ואינו מקנה זכאות.</p>
+        <a class="btn btn--light" href="#" data-open="ch23"><span class="ico" data-icon="phone"></span><span data-i18n="allPhones">כל הכתובות והטלפונים</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__logos">
+      <img src="assets/img/logo-moia.png" alt="משרד העלייה והקליטה">
+      <img src="assets/img/logo-jafi.png" alt="הסוכנות היהודית" class="jafi">
+    </div>
+    <p data-i18n="footText">האתר מבוסס על החוברת "מדריך מידע וזכויות ליוצאי אתיופיה" (משרד העלייה והקליטה, 2023).</p>
+    <p class="foot__small" data-i18n="photoCredit">צילום: באדיבות לע"מ, אלעד זגמן, 2022</p>
+  </div>
+</footer>
+
+<!-- ============ CHAPTER READER ============ -->
+<div class="reader" id="reader" hidden>
+  <div class="reader__scrim" data-close></div>
+  <article class="reader__panel" id="readerPanel" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <header class="reader__head">
+      <span class="reader__icon ico" id="readerIcon"></span>
+      <div class="reader__titles">
+        <p class="reader__page" id="readerPage"></p>
+        <h2 id="readerTitle"></h2>
+      </div>
+      <button type="button" class="icon-btn" data-close data-i18n-aria="close" aria-label="סגירה"><span class="ico" data-icon="x"></span></button>
+    </header>
+    <div class="reader__bar">
+      <div class="rlang" role="group" aria-label="שפת התצוגה / የማሳያ ቋንቋ">
+        <span class="rlang__ic ico" data-icon="languages"></span>
+        <button type="button" data-rlang="he" lang="he" aria-pressed="true">עברית</button>
+        <button type="button" data-rlang="am" lang="am" aria-pressed="false">አማርኛ</button>
+      </div>
+      <button type="button" class="btn btn--small btn--ghost-dark" id="readerPrint"><span class="ico" data-icon="printer"></span><span id="readerPrintT">הדפסה</span></button>
+    </div>
+    <div class="reader__note" id="readerNote"></div>
+    <div class="reader__body" id="readerBody"></div>
+    <footer class="reader__foot">
+      <button type="button" class="btn btn--ghost-dark" id="readerPrev"><span class="ico flip-r" data-icon="chevron-right"></span><span id="readerPrevT"></span></button>
+      <button type="button" class="btn btn--ghost-dark" id="readerNext"><span id="readerNextT"></span><span class="ico flip" data-icon="chevron-left"></span></button>
+    </footer>
+  </article>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="top"><span class="ico" data-icon="arrow-up"></span></button>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/calc-rules.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
