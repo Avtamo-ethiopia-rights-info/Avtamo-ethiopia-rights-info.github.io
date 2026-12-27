@@ -330,6 +330,8 @@
   vid.addEventListener("click", () => { vid.paused ? vid.play() : vid.pause(); });
   $("#introSound").addEventListener("click", () => { vid.muted = !vid.muted; if (vid.paused) vid.play(); updateSoundBtn(); });
   $("#introSkip").addEventListener("click", closeIntro);
+  $("#introClose").addEventListener("click", closeIntro);
+  intro.addEventListener("click", e => { if (e.target === intro) closeIntro(); });
   $("#replayVideo").addEventListener("click", () => openIntro(true));
 
   /* ---------- misc UI ---------- */
